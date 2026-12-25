@@ -1,102 +1,123 @@
+
 package SingleLinkedList;
 
-
-
-import java.security.spec.EdDSAParameterSpec;
-
 public class SinglyLinkedList<E> {
-private Node<E> head=null;
-private Node<E> tail=null;
-private int size=0;
-public int size(){
-    return size;
-}
-public boolean isEmpty(){
-    return  size()==0;
 
-}
-public void addFirst(E element){
-    Node <E> newNode= new Node(element,head);
-    head =newNode;
-    if (isEmpty())
-        tail=head;
-    size++;
-}
-public E getFirst(){
-    if (isEmpty()) return  null;
-    return  head.getElement();
+    private Node<E> head = null;
+    private Node<E> tail = null;
+    private int size = 0;
 
-}
-public  E removeFirst(){
-    if (isEmpty()) return null;
-    E delete=head.getElement();//مؤاشر الحذف
-    head=head.getNext();
-    size--;
-    if (isEmpty())
-        tail=head;
-    return  delete;//لطباعه العنصر الذي حذفته
-}
-public E getLast(){
-        if (isEmpty()) return  null;
-        return  tail.getElement();}
-public void  addLast(E element){
-    Node<E> newNode=new Node (element,null);
-    if (isEmpty())
-        head=newNode;
-    else
-        tail.setNext(newNode);
-    tail=newNode;
-    size++;
+    public int size() {
+        return size;
     }
-public E removeLast() {
-    if (isEmpty()) return null;
-    E delet = tail.getElement();
-    if (head == tail) {
-        head = null;
-        tail = head;
-    } else {
+
+    public boolean isEmpty() {
+        return size() == 0;
+    }
+
+    public void addFirst(E element) {
+        Node<E> newNode = new Node<>(element, head);
+        head = newNode;
+
+        if (size == 0)
+            tail = head;
+
+        size++;
+    }
+
+    public E getFirst() {
+        if (isEmpty()) return null;
+        return head.getElement();
+    }
+
+    public E removeFirst() {
+        if (isEmpty()) return null;
+
+        E delete = head.getElement();
+        head = head.getNext();
+        size--;
+
+        if (isEmpty())
+            tail = head;
+
+        return delete;
+    }
+
+    public E getLast() {
+        if (isEmpty()) return null;
+        return tail.getElement();
+    }
+
+    public void addLast(E element) {
+        Node<E> newNode = new Node<>(element, null);
+
+        if (isEmpty())
+            head = newNode;
+        else
+            tail.setNext(newNode);
+
+        tail = newNode;
+        size++;
+    }
+
+    public E removeLast() {
+        if (isEmpty()) return null;
+
+        E deleted = tail.getElement();
+
+        if (head == tail) {
+            head = null;
+            tail = null;
+        } else {
+            Node<E> temp = head;
+
+            while (temp.getNext() != tail) {
+                temp = temp.getNext();
+            }
+
+            temp.setNext(null);
+            tail = temp;
+        }
+
+        size--;
+        return deleted;
+    }
+
+    public void display() {
         Node<E> temp = head;
-        while (temp.getNext() != tail) {
+
+        while (temp != null) {
+            System.out.println(temp.getElement() + "-->");
             temp = temp.getNext();
         }
-        temp.setNext(null);
-        tail = temp;
+
+        System.out.println("null");
     }
-    return delet;
-}
-public void display(){
-    Node<E> temp=head;
-    while (temp!=null){
-        System.out.println(temp.getElement()+"-->");
-        temp=temp.getNext();
+
+    private static class Node<E> {
+
+        private E element;
+        private Node<E> next;
+
+        public Node(E element, Node<E> next) {
+            this.element = element;
+            this.next = next;
+        }
+
+        public E getElement() {
+            return element;
+        }
+
+        public void setElement(E element) {
+            this.element = element;
+        }
+
+        public Node<E> getNext() {
+            return next;
+        }
+
+        public void setNext(Node<E> next) {
+            this.next = next;
+        }
     }
-    System.out.println("null");
-}
-
-class Node<E> {
-     private E element;
-     private Node<E> next;
-
-     public Node(E element, Node<E> next) {
-         this.element = element;
-         this.next = next;
-     }
-
-     public E getElement() {
-         return element;
-     }
-
-     public void setElement(E element) {
-         this.element = element;
-     }
-
-     public Node<E> getNext() {
-         return next;
-     }
-
-     public void setNext(Node<E> next) {
-         this.next = next;
-     }
- }
-    
 }

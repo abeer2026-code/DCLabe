@@ -16,11 +16,11 @@ public class CircularLinkedList<E> {
 
     public void addFirst(E element) {
         if (isEmpty()) {
-            Node<E> newNode = new Node(element, null);
+            Node<E> newNode = new Node<>(element, null);
             tail = newNode;
             newNode.setNext(tail);
         } else {
-            Node<E> newNode = new Node(element, tail.getNext());
+            Node<E> newNode = new Node<>(element, tail.getNext());
             tail.setNext(newNode);
         }
 
@@ -99,5 +99,27 @@ public class CircularLinkedList<E> {
 
         System.out.println("go first " + temp.getElement());
     }
+
+    private static class Node<E> {
+
+        private E element;
+        private Node<E> next;
+
+        public Node(E element, Node<E> next) {
+            this.element = element;
+            this.next = next;
+        }
+
+        public E getElement() {
+            return element;
+        }
+
+        public Node<E> getNext() {
+            return next;
+        }
+
+        public void setNext(Node<E> next) {
+            this.next = next;
+        }
+    }
 }
-```

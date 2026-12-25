@@ -1,11 +1,12 @@
 
+
 package CircularLinkedList;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        CircularLinkedList<Integer> clist = new CircularLinkedList<>();
+        CircularLinkedList<Integer> clist = new CircularLinkedList<Integer>();
 
         clist.addFirst(1);
         clist.addFirst(3);
@@ -29,4 +30,3 @@ public class Main {
         clist.display();
     }
 }
-```
